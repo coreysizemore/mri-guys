@@ -1,0 +1,14 @@
+/*
+Theme Name: Pasternack WP Child
+Theme URI:
+GitHub Theme URI:
+GitHub Branch: master
+Author: Corey Sizemore
+Author URI:
+Description: Modular block based Wordpress Child Theme from Pasternack Marketing.
+Version: v1.0.0
+Template: pasternack-wp
+Text Domain: pasternack-wp-child
+*/
+
+@import url("css/custom.min.css");

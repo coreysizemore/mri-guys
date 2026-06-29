@@ -1,0 +1,955 @@
+// colors
+$color1: #647777;
+$color2: #007934;
+$color3: #002169;
+$colorL: #ffffff;
+$colorD: #000000;
+$bg: #f9f9f9;
+
+// filters
+
+$filter1: invert(45%) sepia(4%) saturate(1491%) hue-rotate(131deg) brightness(97%) contrast(83%);
+$filter2: invert(22%) sepia(63%) saturate(2356%) hue-rotate(132deg) brightness(104%) contrast(101%);
+$filter3: invert(11%) sepia(59%) saturate(3778%) hue-rotate(208deg) brightness(98%) contrast(116%);
+$filterL: invert(98%) sepia(0%) saturate(7%) hue-rotate(151deg) brightness(101%) contrast(104%);
+$filterD: invert(0%) sepia(6%) saturate(7500%) hue-rotate(328deg) brightness(103%) contrast(106%);
+
+// fonts
+// $font: 'Roboto', sans-serif;
+$font: 'Rethink Sans', sans-serif;
+
+// Media Query Breakpoints + Mixin
+
+$breakpoints: (
+	'xs':  ( min-width:  576px ),
+	'sm':  ( min-width:  768px ),
+	'md': ( min-width:  1024px ),
+	'lg':  ( min-width: 1440px ),
+	'xl':  ( min-width: 1700px )
+) !default;
+
+@mixin respond-to($breakpoint) {
+
+	@if map-has-key($breakpoints, $breakpoint) {
+
+		@media #{inspect(map-get($breakpoints, $breakpoint))} {
+			@content;
+		}
+	}
+
+	@else {
+		@warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. " + "Available breakpoints are: #{map-keys($breakpoints)}.";
+	}
+}
+
+// @include respond-to('md') {}
+
+// custom styling below this line
+
+body {
+	font-family: $font;
+
+	.column {
+		&__overlay {
+			background: rgba($colorL, .5);
+		}
+
+		&__heading {
+
+			// Heading Styling
+
+			h1 {
+				color: $colorD;
+			}
+
+			h2 {
+				color: $color3;
+				text-align: center;
+			}
+
+			h3 {
+				color: $color1;
+			}
+
+
+			h4,h5 {
+				color: $color3;
+			}
+
+			p {
+				color: $colorD;
+			}
+
+			a:link,
+			a:visited {
+				color: $color1;
+			}
+
+			a:hover,
+			a:active {
+				color: $color3;
+			}
+
+			// Heading Button Styling
+
+			ul.button {
+				&.solid {
+					li {
+						a:link,
+						a:visited {
+							background: $color1;
+							border-radius: 10px;
+							padding: 10px 20px;
+
+							@include respond-to('xl') {
+								padding: 15px 30px;
+							}
+						}
+
+						a:hover,
+						a:active {
+							background: $color2;
+							color: $colorL;
+						}
+					}
+
+					&.icon {
+						li {
+							a:link,
+							a:visited {
+								span.icon {
+									filter: $filterL;
+								}
+							}
+
+							a:hover,
+							a:active {
+								span.icon {
+									filter: $filterL;
+								}
+							}
+						}
+					}
+				}
+
+				&.outline {
+					li {
+						a:link,
+						a:visited {
+							border: 2px solid $color1;
+							border-radius: 10px;
+							color: $color1;
+							padding: 8px 18px;
+
+							@include respond-to('xl') {
+								padding: 13px 28px;
+							}
+						}
+
+						a:hover,
+						a:active {
+							border: 2px solid $color2;
+							color: $color2;
+						}
+					}
+
+					&.icon {
+						li {
+							a:link,
+							a:visited {
+								span.icon {
+									filter: $filter1;
+								}
+							}
+
+							a:hover,
+							a:active {
+								span.icon {
+									filter: $filter2;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&__container {
+			&__column-block {
+
+				// Column Styling
+
+				h1 {
+					color: $color3;
+				}
+
+				h2 {
+					color: $color3;
+				}
+
+				h3 {
+					color: $color1;
+				}
+
+				h4,h5 {
+					color: $color3;
+				}
+
+				p {
+					color: $colorD;
+				}
+
+				a:link,
+				a:visited {
+					color: $color1;
+				}
+
+				a:hover,
+				a:active {
+					color: $color3;
+				}
+
+				img {
+					border-radius: 10px;
+				}
+
+				iframe {
+					border-radius: 20px;
+					width: 100%;
+					height: 500px;
+				}
+
+				// Column Button Styling
+
+				ul.button {
+					&.solid {
+						li {
+							a:link,
+							a:visited {
+								background: $color1;
+								border-radius: 10px;
+								padding: 10px 20px;
+
+								@include respond-to('xl') {
+									padding: 15px 30px;
+								}
+							}
+
+							a:hover,
+							a:active {
+								background: $color3;
+								color: $colorL;
+							}
+						}
+
+						&.icon {
+							li {
+								a:link,
+								a:visited {
+									span.icon {
+										filter: $filterL;
+									}
+								}
+
+								a:hover,
+								a:active {
+									span.icon {
+										filter: $filterL;
+									}
+								}
+							}
+						}
+					}
+
+					&.outline {
+						li {
+							a:link,
+							a:visited {
+								border: 2px solid $color1;
+								border-radius: 10px;
+								color: $color1;
+								padding: 8px 18px;
+
+								@include respond-to('xl') {
+									padding: 13px 28px;
+								}
+							}
+
+							a:hover,
+							a:active {
+								border: 2px solid $color2;
+								color: $color2;
+							}
+						}
+
+						&.icon {
+							li {
+								a:link,
+								a:visited {
+									span.icon {
+										filter: $filter1;
+									}
+								}
+
+								a:hover,
+								a:active {
+									span.icon {
+										filter: $filter2;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.bg {
+			background: $bg;
+		}
+
+		&.alert {
+			background: $color1;
+
+			.column__container {
+				&__column-block {
+					strong,p {
+						color: $colorL;
+					}
+
+					a:link,
+					a:visited {
+						color: $colorL;
+					}
+
+					a:hover,
+					a:active {
+						color: $color3;
+					}
+				}
+			}
+		}
+
+		&.contact {
+			background: $color1;
+
+			.column__container {
+				&__column-block {
+
+					ul {
+						display: flex;
+						flex-flow: row wrap;
+						gap: 10px 40px;
+						list-style: none;
+						justify-content: center;
+						margin: 0;
+
+						li {
+							a:link,
+							a:visited {
+								background: url('../img/location.svg') no-repeat;
+								background-size: 15px auto;
+								background-position: left center;
+								color: $colorD;
+								filter: $filterL;
+								padding-left: 20px;
+
+								@include respond-to('md') {
+									background-size: 15px auto;
+									padding-left: 20px;
+								}
+
+								@include respond-to('xl') {
+									background-size: 20px auto;
+									padding-left: 25px;
+								}
+							}
+
+							a:hover,
+							a:active {
+								filter: $filter3;
+							}
+						}
+					}
+
+					.business {
+						&__location {
+							.phone {
+								a:link,
+								a:visited {
+									color: $color2;
+
+									span.icon {
+										filter: $filter2;
+									}
+								}
+
+								a:hover,
+								a:active {
+									color: $color3;
+
+									span.icon {
+										filter: $filter3;
+									}
+								}
+							}
+
+							.social {
+								a:link,
+								a:visited {
+									filter: $filter2;
+								}
+
+								a:hover,
+								a:active {
+									filter: $filter3;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.navigation {
+			.column__container {
+				&__column-block {
+					.business {
+						&__logo {
+							a:link,
+							a:visited {
+								img {
+									border-radius: 0px;
+								}
+							}
+
+							a:hover,
+							a:active {
+								img {
+									opacity: .95;
+								}
+							}
+						}
+					}
+
+					.nav {
+						ul {
+							li {
+								a:link,
+								a:visited {
+									color: $color1;
+
+									span.caret {
+										filter: $filter1;
+									}
+								}
+
+								a:hover,
+								a:active {
+									color: $color3;
+
+									span.caret {
+										filter: $filter3;
+									}
+								}
+
+								&.current_page_item {
+									a:link,
+									a:visited {
+										color: $color3;
+
+										span.caret {
+											filter: $filter3;
+										}
+									}
+								}
+
+								ul.sub-menu {
+									li {
+										a:link,
+										a:visited {
+											color: $color1;
+
+											span.caret {
+												filter: $filter1;
+											}
+										}
+
+										a:hover,
+										a:active {
+											color: $color3;
+
+											span.caret {
+												filter: $filter3;
+											}
+										}
+
+										&.current_page_item {
+											a:link,
+											a:visited {
+												color: $color3;
+
+												span.caret {
+													filter: $filter3;
+												}
+											}
+										}
+									}
+								}
+
+								// Navigation Button Styling
+
+								&.button {
+									&.solid {
+										a:link,
+										a:visited {
+											background: $color1;
+											border-radius: 10px;
+											padding: 6px 20px;
+
+											@include respond-to('xl') {
+												padding: 11px 30px;
+											}
+										}
+
+										a:hover,
+										a:active {
+											background: $color3;
+											color: $colorL;
+										}
+
+										&.current_page_item {
+											a:link,
+											a:visited {
+												background: $color3;
+												color: $colorL;
+											}
+										}
+
+										&.icon {
+											a:link,
+											a:visited {
+												span.icon {
+													filter: $filterL;
+												}
+											}
+
+											a:hover,
+											a:active {
+												span.icon {
+													filter: $filterL;
+												}
+											}
+
+											&.current_page_item {
+												a:link,
+												a:visited {
+													span.icon {
+														filter: $filterL;
+													}
+												}
+											}
+										}
+									}
+
+									&.outline {
+										a:link,
+										a:visited {
+											border: 2px solid $color1;
+											border-radius: 10px;
+											color: $color1;
+											padding: 4px 18px;
+
+											@include respond-to('xl') {
+												padding: 9px 28px;
+											}
+										}
+
+										a:hover,
+										a:active {
+											border: 2px solid $color3;
+											color: $color3;
+										}
+
+										&.current_page_item {
+											a:link,
+											a:visited {
+												border: 2px solid $color3;
+												color: $color3;
+											}
+										}
+
+										&.icon {
+											a:link,
+											a:visited {
+												span.icon {
+													filter: $filter1;
+												}
+											}
+
+											a:hover,
+											a:active {
+												span.icon {
+													filter: $filter3;
+												}
+											}
+
+											&.current_page_item {
+												a:link,
+												a:visited {
+													span.icon {
+														filter: $filter3;
+													}
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+
+						button.ham-button {
+							&::before,
+							&::after,
+							span.bar {
+								background: $color3;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.header {
+			.column__container {
+				&__column-block {
+					.featured-content {
+						.categories {
+							span {
+								background: $color3;
+								border-radius: 5px;
+								color: $colorL;
+							}
+						}
+					}
+				}
+			}
+
+			&.home {
+				.column__container {
+					@include respond-to('md') {
+						min-height: 500px;
+					}
+
+					@include respond-to('xl') {
+						min-height: 600px;
+					}
+				}
+			}
+
+			&.page {
+				.column__container {
+					@include respond-to('md') {
+						min-height: 200px;
+					}
+
+					@include respond-to('xl') {
+						min-height: 300px;
+					}
+				}
+			}
+
+			&.blog {
+				.column__container {
+					@include respond-to('md') {
+						min-height: 500px;
+					}
+
+					@include respond-to('xl') {
+						min-height: 600px;
+					}
+				}
+			}
+		}
+
+		&.seasonal {
+			background: $color2;
+
+			.column__container {
+				&__column-block {
+					h1,h2,h3,p {
+						color: $colorL;
+					}
+				}
+			}
+		}
+
+		&.accordion {
+			.column__container {
+				&__column-block {
+					&__accordion-title {
+						border-radius: 10px;
+						color: $color2;
+					}
+
+					&__accordion-content {
+
+					}
+				}
+			}
+		}
+
+		&.blog {
+			.column__categories {
+				span {
+					border-radius: 5px;
+				}
+			}
+
+			.column__container {
+				&__column-block {
+					&__blog-image {
+						border-radius: 10px;
+					}
+
+					&__blog-details {
+						&__blog-categories {
+							span {
+								border-radius: 5px;
+								background: $color3;
+							}
+						}
+
+						&__blog-link {
+							a:link,
+							a:visited {
+								background: $color1;
+								border-radius: 10px;
+								padding: 6px 20px;
+
+								@include respond-to('xl') {
+									padding: 11px 30px;
+								}
+							}
+
+							a:hover,
+							a:active {
+								background: $color2;
+								color: $colorL;
+							}
+						}
+
+						&__event-details {
+							background: $bg;
+							border-radius: 10px;
+
+							.event-date,
+							.event-location,
+							.event-description {
+								span {
+									color: $color1;
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.event-block {
+			.column__container {
+				&__column-block {
+					.event-details {
+						background: $bg;
+						border-radius: 10px;
+
+						.event-date,
+						.event-location,
+						.event-description {
+							span {
+								color: $color1;
+							}
+						}
+
+						.event-registration {
+							a:link,
+							a:visited {
+								background: $color1;
+								border-radius: 10px;
+								padding: 6px 20px;
+
+								@include respond-to('xl') {
+									padding: 11px 30px;
+								}
+							}
+
+							a:hover,
+							a:active {
+								background: $color2;
+								color: $colorL;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		.wp-block-columns {
+			.wp-block-column {
+				img {
+					border-radius: 10px;
+				}
+
+				a:link,
+				a:visited {
+					color: $color1;
+				}
+
+				a:hover,
+				a:active {
+					color: $color3;
+				}
+			}
+		}
+
+		&.footer {
+			background: $bg;
+
+			.column__container {
+				&__column-block {
+					.business {
+						display: flex;
+						flex-flow: row wrap;
+						justify-content: space-between;
+						gap: 40px 40px;
+
+
+						&__location {
+							width: 100%;
+
+							@include respond-to('md') {
+								width: calc(50% - 20px);
+							}
+
+							@include respond-to('lg') {
+								width: calc(25% - 30px);
+							}
+
+							.label {
+								h3 {
+									a:link,
+									a:visited {
+										@include respond-to('xl') {
+											font-size: 32px;
+											line-height: 32px;
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		&.copyright {
+			background: $bg;
+
+			.column__container {
+				&__column-block {
+					&__copyright-info {
+						color: $colorD;
+
+						a:link,
+						a:visited {
+							color: $color1;
+						}
+
+						a:hover,
+						a:active {
+							color: $color3;
+						}
+					}
+
+					&__copyright-social {
+						a:link,
+						a:visited {
+							filter: $filter2;
+						}
+
+						a:hover,
+						a:active {
+							filter: $filter3;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.navigation-mobile {
+		background: $colorL;
+
+		&__container {
+			&__nav-button {
+				button.ham-button {
+					&::before,
+					&::after,
+					span.bar {
+						background: $color3;
+					}
+				}
+			}
+
+			&__nav-menu {
+				ul {
+					li {
+						a:link,
+						a:visited {
+							color: $color3;
+							font-weight: 700;
+						}
+					}
+				}
+			}
+		}
+	}
+
+	.business {
+		&__location {
+			.phone,
+			.fax,
+			.email {
+				a:link,
+				a:visited {
+					color: $color1;
+
+					span.icon {
+						filter: $filter1;
+					}
+				}
+
+				a:hover,
+				a:active {
+					color: $color3;
+
+					span.icon {
+						filter: $filter3;
+					}
+				}
+			}
+
+			.social {
+				a:link,
+				a:visited {
+					filter: $filter2;
+				}
+
+				a:hover,
+				a:active {
+					filter: $filter3;
+				}
+			}
+		}
+	}
+}

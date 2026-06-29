@@ -1,0 +1,33 @@
+{
+  "name": "pasternack-wp-child",
+  "version": "1.0.0",
+  "description": "Modular block based Wordpress Child Theme from Pasternack Marketing.",
+  "main": "gulpfile.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coreysizemore/pasternack-wp-custom.git"
+  },
+  "author": "Corey Sizemore",
+  "license": "ISC",
+  "bugs": {
+    "url": ""
+  },
+  "homepage": "",
+  "devDependencies": {
+    "browser-sync": "^2.27.7",
+    "gulp": "^4.0.2",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-rename": "^2.0.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-sass-glob": "^1.1.0",
+    "gulp-uglify": "^3.0.2",
+    "reload": "^3.2.0",
+    "sass": "^1.49.9"
+  }
+}
